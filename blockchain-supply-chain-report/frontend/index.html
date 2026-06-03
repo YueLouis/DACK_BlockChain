@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blockchain Traceability | Nông sản</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Đồ án Blockchain và Ứng dụng</p>
+          <h1>Truy xuất nguồn gốc nông sản</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="chainHealth" class="health-pill">Đang kiểm tra</span>
+        <button class="ghost-button" id="resetDemoBtn" type="button">Khởi tạo lại demo</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Điều hướng chức năng">
+      <button class="tab-button active" type="button" data-tab="dashboard">Tổng quan</button>
+      <button class="tab-button" type="button" data-tab="write">Ghi dữ liệu</button>
+      <button class="tab-button" type="button" data-tab="trace">Truy xuất</button>
+      <button class="tab-button" type="button" data-tab="ledger">Sổ cái</button>
+      <button class="tab-button" type="button" data-tab="contract">Smart Contract</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="dashboardView">
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <section class="content-band two-column">
+          <div>
+            <div class="section-heading">
+              <p class="eyebrow">Lô hàng đang chọn</p>
+              <h2 id="selectedBatchTitle">-</h2>
+            </div>
+            <div class="batch-summary" id="batchSummary"></div>
+          </div>
+          <div>
+            <div class="section-heading">
+              <p class="eyebrow">Quy trình</p>
+              <h2>Dấu vết chuỗi cung ứng</h2>
+            </div>
+            <div class="process-map" id="processMap"></div>
+          </div>
+        </section>
+
+        <section class="content-band">
+          <div class="section-heading inline">
+            <div>
+              <p class="eyebrow">Danh sách</p>
+              <h2>Các lô nông sản</h2>
+            </div>
+            <button class="primary-button" type="button" data-go-tab="write">Thêm lô hàng</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã lô</th>
+                  <th>Sản phẩm</th>
+                  <th>Nguồn gốc</th>
+                  <th>Trạng thái</th>
+                  <th>Sự kiện</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="writeView">
+        <section class="content-band two-column align-start">
+          <form class="tool-panel" id="createBatchForm">
+            <div class="section-heading">
+              <p class="eyebrow">Khởi tạo</p>
+              <h2>Tạo lô nông sản</h2>
+            </div>
+            <label>
+              Mã lô hàng
+              <input id="newBatchId" name="batchId" placeholder="VD: XOAI-ST-2026-003" required />
+            </label>
+            <label>
+              Tên sản phẩm
+              <input name="productName" placeholder="Xoài cát Hòa Lộc" required />
+            </label>
+            <label>
+              Giống/phân loại
+              <input name="variety" placeholder="Loại 1, GlobalGAP" required />
+            </label>
+            <label>
+              Nông trại
+              <input name="farmName" placeholder="HTX Nông sản Sông Hậu" required />
+            </label>
+            <label>
+              Địa điểm sản xuất
+              <input name="origin" placeholder="Kế Sách, Sóc Trăng" required />
+            </label>
+            <div class="form-grid">
+              <label>
+                Ngày thu hoạch
+                <input name="harvestDate" type="date" required />
+              </label>
+              <label>
+                Khối lượng (kg)
+                <input name="quantityKg" type="number" min="1" value="500" required />
+              </label>
+            </div>
+            <label>
+              Ghi chú
+              <textarea name="note" rows="3" placeholder="Thông tin gieo trồng, phân bón, chứng nhận ban đầu"></textarea>
+            </label>
+            <button class="primary-button wide" type="submit">Tạo block đầu tiên</button>
+          </form>
+
+          <form class="tool-panel" id="addEventForm">
+            <div class="section-heading">
+              <p class="eyebrow">Cập nhật</p>
+              <h2>Ghi sự kiện mới</h2>
+            </div>
+            <label>
+              Lô hàng
+              <select name="batchId" id="eventBatchSelect" required></select>
+            </label>
+            <div class="form-grid">
+              <label>
+                Vai trò
+                <select name="role" id="roleSelect" required></select>
+              </label>
+              <label>
+                Loại sự kiện
+                <select name="eventType" id="eventTypeSelect" required></select>
+              </label>
+            </div>
+            <label>
+              Đơn vị thực hiện
+              <input name="actorName" placeholder="VD: Trung tâm kiểm định An Toàn" required />
+            </label>
+            <label>
+              Địa điểm
+              <input name="location" placeholder="VD: Kho lạnh Quận 7, TP.HCM" required />
+            </label>
+            <div class="form-grid">
+              <label>
+                Nhiệt độ (C)
+                <input name="temperature" type="number" step="0.1" placeholder="8.5" />
+              </label>
+              <label>
+                Tài liệu off-chain
+                <input name="documentRef" placeholder="cert-xoai-001.pdf" />
+              </label>
+            </div>
+            <label>
+              Ghi chú sự kiện
+              <textarea name="note" rows="3" placeholder="Kết quả kiểm định, điều kiện bảo quản, thông tin giao nhận"></textarea>
+            </label>
+            <button class="primary-button wide" type="submit">Ghi vào blockchain</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="view" id="traceView">
+        <section class="content-band two-column align-start">
+          <div class="tool-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Tra cứu</p>
+              <h2>Quét QR hoặc nhập mã lô</h2>
+            </div>
+            <div class="search-row">
+              <input id="traceInput" placeholder="Nhập mã lô hàng" />
+              <button class="primary-button" id="traceBtn" type="button">Truy xuất</button>
+            </div>
+            <div class="qr-card" id="qrCard"></div>
+          </div>
+
+          <div class="trace-detail" id="traceDetail"></div>
+        </section>
+
+        <section class="content-band">
+          <div class="section-heading">
+            <p class="eyebrow">Timeline</p>
+            <h2>Lịch sử sự kiện</h2>
+          </div>
+          <div class="timeline" id="traceTimeline"></div>
+        </section>
+      </section>
+
+      <section class="view" id="ledgerView">
+        <section class="content-band">
+          <div class="section-heading inline">
+            <div>
+              <p class="eyebrow">Blockchain ledger</p>
+              <h2>Kiểm tra block và hash</h2>
+            </div>
+            <div class="button-group">
+              <button class="ghost-button" id="tamperBtn" type="button">Mô phỏng sửa dữ liệu</button>
+              <button class="primary-button" id="validateBtn" type="button">Kiểm tra toàn vẹn</button>
+            </div>
+          </div>
+          <div class="validation-box" id="validationBox"></div>
+          <div class="ledger-list" id="ledgerList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="contractView">
+        <section class="content-band two-column align-start">
+          <div>
+            <div class="section-heading">
+              <p class="eyebrow">Solidity</p>
+              <h2>SupplyChainTraceability.sol</h2>
+            </div>
+            <div class="contract-list">
+              <div>
+                <strong>registerParticipant</strong>
+                <span>Đăng ký nông trại, kiểm định, kho, vận chuyển, siêu thị, cơ quan quản lý.</span>
+              </div>
+              <div>
+                <strong>createBatch</strong>
+                <span>Tạo lô nông sản và ghi sự kiện đầu tiên lên chuỗi.</span>
+              </div>
+              <div>
+                <strong>addTraceEvent</strong>
+                <span>Ghi sự kiện theo vai trò được cấp quyền.</span>
+              </div>
+              <div>
+                <strong>verifyDocumentHash</strong>
+                <span>Kiểm tra hash của chứng nhận/tài liệu off-chain.</span>
+              </div>
+            </div>
+          </div>
+          <pre class="code-panel"><code>struct TraceEvent {
+    EventType eventType;
+    address actor;
+    Role actorRole;
+    string location;
+    bytes32 documentHash;
+    string note;
+    int256 temperatureCenti;
+    uint256 createdAt;
+}</code></pre>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

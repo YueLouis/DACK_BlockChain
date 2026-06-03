@@ -1,0 +1,25 @@
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Dependency / build output nếu sau này có dùng Node
+node_modules/
+dist/
+build/
+.cache/
+
+# File log / tạm
+*.log
+*.tmp
+*.temp
+
+# Python local server/cache nếu có
+__pycache__/
+*.pyc
+
+# Không đẩy file nén phát sinh tạm nếu nhóm tự đóng gói
+*.zip
+*.rar
+*.7z

@@ -1,0 +1,50 @@
+{
+  "project": "Blockchain Application in Supply Chain Traceability",
+  "scenario": "Truy xuất nguồn gốc nông sản",
+  "batches": [
+    {
+      "batchId": "XOAI-ST-2026-001",
+      "productName": "Xoài cát Hòa Lộc",
+      "variety": "Loại 1 - GlobalGAP",
+      "farmName": "HTX Nông sản Sông Hậu",
+      "origin": "Kế Sách, Sóc Trăng",
+      "harvestDate": "2026-05-14",
+      "quantityKg": 520,
+      "events": [
+        "Tạo lô hàng",
+        "Kiểm định đạt chuẩn",
+        "Nhập kho bảo quản",
+        "Bắt đầu vận chuyển",
+        "Lên kệ tại siêu thị"
+      ]
+    },
+    {
+      "batchId": "CA-PHE-LD-2026-009",
+      "productName": "Cà phê Arabica",
+      "variety": "Rang mộc - Lâm Đồng",
+      "farmName": "Trang trại Cầu Đất Xanh",
+      "origin": "Cầu Đất, Lâm Đồng",
+      "harvestDate": "2026-05-20",
+      "quantityKg": 300,
+      "events": [
+        "Tạo lô hàng",
+        "Kiểm định đạt chuẩn",
+        "Nhập kho bảo quản"
+      ]
+    },
+    {
+      "batchId": "RAU-DL-2026-021",
+      "productName": "Rau xà lách thủy canh",
+      "variety": "Đóng gói 250g",
+      "farmName": "Farm Xanh Đà Lạt",
+      "origin": "Đơn Dương, Lâm Đồng",
+      "harvestDate": "2026-05-26",
+      "quantityKg": 180,
+      "events": [
+        "Tạo lô hàng",
+        "Kiểm định đạt chuẩn",
+        "Cảnh báo nhiệt độ"
+      ]
+    }
+  ]
+}
